@@ -1,0 +1,11 @@
+
+.card{
+    max-width: 250px;
+    min-height: 370px;
+    border: 1px solid rgb(145, 142, 142);
+    border-radius: 2px;
+    transition: ease all 300ms;
+}
+.card:hover{
+    transform: scale(1.01);
+}

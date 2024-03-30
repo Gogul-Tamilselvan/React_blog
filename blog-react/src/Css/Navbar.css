@@ -1,0 +1,17 @@
+.navbar{
+    -webkit-box-shadow: 5px 5px 15px 5px rgba(0,0,0,0.31); 
+box-shadow: 5px 5px 15px 5px rgba(0,0,0,0.31);
+}
+.navbar-dark{
+    background-color: #102027;
+}
+.navbar-nav .nav-item:hover{
+color: white;
+transition: all  .4s ease-in-out;
+}
+.swal2-title{
+    background-color: #ffffff;
+}
+.swal2-header,.swal2-footer{
+    background-color: #ffffff !important;
+}

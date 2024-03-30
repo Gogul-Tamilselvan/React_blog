@@ -1,0 +1,13 @@
+{
+  "devDependencies": {
+    "react-router-dom": "^6.22.3"
+  },
+  "dependencies": {
+    "@sweetalert2/theme-borderless": "^5.0.16",
+    "@sweetalert2/theme-dark": "^5.0.16",
+    "@sweetalert2/theme-wordpress-admin": "^5.0.16",
+    "firebase": "^10.9.0",
+    "sweetalert2": "^11.10.6",
+    "sweetalert2-react-content": "^5.0.7"
+  }
+}
