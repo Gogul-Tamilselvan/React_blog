@@ -4,7 +4,7 @@ import NavBar from "./Navbar";
 import { onAuthStateChanged } from "firebase/auth";
 import auth from "../Js/firebase.js";
 import { db } from "../Js/firebase.js";
-import { collection, query, getDocs } from "firebase/firestore";
+import { collection, query, getDocs, orderBy } from "firebase/firestore";
 
 const Blogs = () => {
   const [loginid, setUid] = useState("");
@@ -21,7 +21,7 @@ const Blogs = () => {
         }
       });
       try {
-        const q = query(collection(db, loginid));
+        const q = query(collection(db, loginid), orderBy("createdAt", "desc"));
         const querySnapshot = await getDocs(q);
 
         // Process each document in the query snapshot
@@ -72,7 +72,9 @@ const Blogs = () => {
                   <p className="card-text">{post.Desc.substring(0, 12)}</p> {/* Limiting description to 12 letters */}
                   <div>
                     <button className="btn btn-light" type="button">
+                    <Link to={`/blogview/${post.id}`} className="btn btn-light" type="button">
                       Learn More
+                    </Link>
                     </button>
                   </div>
                 </div>

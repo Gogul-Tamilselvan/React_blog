@@ -4,7 +4,7 @@ import "../Css/addblog.css";
 import { Link, useNavigate } from "react-router-dom";
 import auth from "../Js/firebase.js";
 import { onAuthStateChanged } from "firebase/auth";
-import { collection, addDoc } from "firebase/firestore";
+import { collection, addDoc,serverTimestamp } from "firebase/firestore";
 import {db} from '../Js/firebase.js'
 import { getStorage,ref as r1, uploadBytes } from 'firebase/storage';
 import Swal from "sweetalert2";
@@ -22,16 +22,22 @@ async function AddData(user,title, desc, image){
     const storageRef = r1(storage, `images/${uniqueId}`);
     await uploadBytes(storageRef, image);
 
+
+    // for time
+    const timestamp = serverTimestamp();
+
     // storing blog data seperately
    await addDoc(collection(db, user), {
       Title:title,
       Desc:desc,
-      Image:`${uniqueId}`
+      Image:`${uniqueId}`,
+      createdAt: timestamp,
     })
     await addDoc(collection(db, "allposts"), {
       Title:title,
       Desc:desc,
-      Image:`${uniqueId}`
+      Image:`${uniqueId}`,
+      createdAt: timestamp,
     })
   // await set(r2(dse, `allposts`), {
   //   Title:title,

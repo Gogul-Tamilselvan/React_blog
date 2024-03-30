@@ -9,24 +9,49 @@ import { doc, getDoc } from "firebase/firestore";
 
 const BlogView = () => {
   const [posts, setPosts] = useState(null);
+  const [loginid, setUid] = useState("");
   const { postId } = useParams();
 
   useEffect(() => {
     const fetchData = async () => {
+      onAuthStateChanged(auth, (user) => {
+        if (!user) {
+          Navigate("/");
+        } else {
+          setUid(user.uid);
+        }
+      });
       try {
+        // for all posts
         const docRef = doc(db, "allposts", postId);
-    const docSnap = await getDoc(docRef);
+        const docSnap = await getDoc(docRef);
+
+        // for own posts
+
+        const docRef2 = doc(db,loginid, postId);
+        const docSnap2 = await getDoc(docRef2);
     if (docSnap.exists()) {
       const postData = docSnap.data();
     //   console.log(postData);
       // Check if postData is not null or undefined
-      if (postData) {
-        setPosts([postData]); // Wrap postData in an array
-      } else {
-        console.log("Post data is null or undefined");
-      }
-    } else {
-      console.log("No such document!");
+            if (postData) {
+              setPosts([postData]); // Wrap postData in an array
+            } else {
+              console.log("Post data is null or undefined");
+            }
+    }
+    else if(docSnap2.exists()){
+      const postData = docSnap2.data();
+      //   console.log(postData);
+        // Check if postData is not null or undefined
+              if (postData) {
+                setPosts([postData]); // Wrap postData in an array
+              } else {
+                console.log("Post data is null or undefined");
+              }
+    }
+    else{
+      console.log("no document");
     }
   } catch (error) {
     console.error("Error fetching post:", error);
@@ -34,7 +59,7 @@ const BlogView = () => {
 };
 
     fetchData();
-  }, [postId]);
+  }, [postId,loginid]);
 
   return (
     <div>

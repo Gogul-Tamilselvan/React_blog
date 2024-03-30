@@ -9,7 +9,7 @@ import { db } from "../Js/firebase.js";
 import { getDatabase, ref as r2, get } from "firebase/database";
 import Swal from "sweetalert2";
 import withReactContent from "sweetalert2-react-content";
-import { collection, query, getDocs } from "firebase/firestore";
+import { collection, query, getDocs, orderBy } from "firebase/firestore";
 
 const dse = getDatabase();
 const MySwal = withReactContent(Swal);
@@ -21,7 +21,7 @@ const Blogs = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const q = query(collection(db, "allposts"));
+        const q = query(collection(db, "allposts"), orderBy("createdAt", "desc"));
         const querySnapshot = await getDocs(q);
 
         // Process each document in the query snapshot
@@ -79,12 +79,12 @@ const Blogs = () => {
                 <img
                   src={`https://firebasestorage.googleapis.com/v0/b/react-blog-50fc7.appspot.com/o/images%2F${post.Image}?alt=media&token=0ac8f082-0497-45a1-9782-fa10ad7a95df`}
                   className="card-img-top"
-                  alt="green iguana"
+                  alt={`${post.Title}`}
                   style={{ width: "100%", height: "200px", objectFit: "cover" }}
                 />
                 <div className="card-body">
                   <h4>{post.Title}</h4>
-                  <p className="card-text">{post.Desc.substring(0, 21)+"..."}</p>
+                  <p className="card-text">{post.Desc.substring(0, 15)+"..."}</p>
                   <div>
                     <Link to={`/blogview/${post.id}`} className="btn btn-light" type="button">
                       Learn More
