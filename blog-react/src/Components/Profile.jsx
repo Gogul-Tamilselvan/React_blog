@@ -47,7 +47,7 @@ const Blogs = () => {
 
   return (
     <>
-      <NavBar />
+       <NavBar />
       <div className="container ">
         <div className="d-flex justify-content-between">
           <h1>Your Posts</h1>
@@ -57,31 +57,33 @@ const Blogs = () => {
             </Link>
           )}
         </div>
-        <div className="row mt-5">
-          {posts.map((post) => (
-            <div key={post.id} className="col-6 col-lg-3 col-md-4 col-sm-6 mb-2">
-              <div className="card">
-                <img
-                  src={`https://firebasestorage.googleapis.com/v0/b/react-blog-50fc7.appspot.com/o/images%2F${post.Image}?alt=media&token=0ac8f082-0497-45a1-9782-fa10ad7a95df`}
-                  className="card-img-top"
-                  alt="green iguana"
-                  style={{ width: "100%", height: "200px", objectFit: "cover" }}
-                />
-                <div className="card-body">
-                  <h4>{post.Title}</h4>
-                  <p className="card-text">{post.Desc.substring(0, 12)}</p> {/* Limiting description to 12 letters */}
-                  <div>
-                    <button className="btn btn-light" type="button">
-                    <Link to={`/blogview/${post.id}`} className="btn btn-light" type="button">
-                      Learn More
-                    </Link>
-                    </button>
+        {Array.isArray(posts) && posts.length > 0 ? (
+          <div className="row mt-5">
+            {posts.map((post) => (
+              <div key={post.id} className="col-6 col-lg-3 col-md-4 col-sm-6 mb-2">
+                <div className="card">
+                  <img
+                    src={`https://firebasestorage.googleapis.com/v0/b/react-blog-50fc7.appspot.com/o/images%2F${post.Image}?alt=media&token=0ac8f082-0497-45a1-9782-fa10ad7a95df`}
+                    className="card-img-top"
+                    alt="green iguana"
+                    style={{ width: "100%", height: "200px", objectFit: "cover" }}
+                  />
+                  <div className="card-body">
+                    <h4>{post.Title}</h4>
+                    <p className="card-text">{post.Desc.substring(0, 12)}</p>
+                    <div>
+                      <Link to={`/blogview/${post.id}`} className="btn btn-light" type="button">
+                        Learn More
+                      </Link>
+                    </div>
                   </div>
                 </div>
               </div>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <h1 className="text-center mt-10">Post not found</h1>
+        )}
       </div>
     </>
   );
